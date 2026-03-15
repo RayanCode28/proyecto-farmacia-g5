@@ -1,0 +1,111 @@
+<div class="container mt-4">
+  <h2>Órdenes de compra</h2>
+
+  <div *ngIf="mensaje" class="alert alert-info">{{ mensaje }}</div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>Crear nueva orden</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Proveedor</label>
+          <select class="form-select" [(ngModel)]="proveedorId" name="proveedorId">
+            <option [ngValue]="null" disabled selected>Selecciona un proveedor</option>
+            <option *ngFor="let p of proveedores" [ngValue]="p.id">{{ p.nombre }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card mt-3 mb-3">
+        <div class="card-body">
+          <h6>Productos</h6>
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label class="form-label">Producto</label>
+              <select class="form-select" [(ngModel)]="productoId" name="productoId">
+                <option [ngValue]="null" disabled selected>Selecciona un producto</option>
+                <option *ngFor="let p of productos" [ngValue]="p.id">{{ p.nombre }}</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label">Cantidad</label>
+              <input type="number" class="form-control" [(ngModel)]="cantidad" name="cantidad" min="1" />
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label">Precio</label>
+              <input type="number" class="form-control" [(ngModel)]="precio" name="precio" min="0" />
+            </div>
+            <div class="col-12 col-md-2">
+              <button class="btn btn-secondary w-100" (click)="agregarItem()" type="button">Agregar</button>
+            </div>
+          </div>
+
+          <table class="table table-sm table-striped mt-3" *ngIf="items.length > 0">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of items; let i = index">
+                <td>{{ item.nombre }}</td>
+                <td>{{ item.cantidad }}</td>
+                <td>{{ item.precio }}</td>
+                <td>{{ item.cantidad * item.precio }}</td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminarItem(i)">Eliminar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="btn btn-success mt-3" (click)="crearOrden()">Crear orden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Proveedor</th>
+          <th>Usuario</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of ordenes">
+          <td>{{ o.id }}</td>
+          <td>{{ o.proveedor }}</td>
+          <td>{{ o.usuario }}</td>
+          <td>{{ o.fecha | date:'short' }}</td>
+          <td>{{ o.estado }}</td>
+          <td>
+            <button
+              class="btn btn-sm btn-outline-success me-2"
+              (click)="cambiarEstado(o, 'completada')"
+              [disabled]="o.estado !== 'pendiente'"
+            >
+              Completar
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="cambiarEstado(o, 'cancelada')"
+              [disabled]="o.estado !== 'pendiente'"
+            >
+              Cancelar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

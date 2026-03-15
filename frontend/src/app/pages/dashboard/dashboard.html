@@ -1,0 +1,156 @@
+<div class="container mt-4">
+  <h2 class="mb-4 fw-bold" style="color: #1B5E20;">Dashboard</h2>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border" style="color: #2E7D32;" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="!isLoading && !error">
+
+    <!-- Tarjetas de totales -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #2E7D32, #66BB6A);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Total Productos</p>
+              <h2 class="fw-bold mb-0">{{ totales?.productos || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">💊</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #1565C0, #42A5F5);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Total Proveedores</p>
+              <h2 class="fw-bold mb-0">{{ totales?.proveedores || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">🏭</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #00695C, #26C6DA);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Total Órdenes</p>
+              <h2 class="fw-bold mb-0">{{ totales?.ordenes || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">📋</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segunda fila de tarjetas -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #F57F17, #FFCA28);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Órdenes Pendientes</p>
+              <h2 class="fw-bold mb-0">{{ totales?.ordenes_pendientes || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">⏳</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #1B5E20, #A5D6A7);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Órdenes Completadas</p>
+              <h2 class="fw-bold mb-0">{{ totales?.ordenes_completadas || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">✅</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow text-white h-100" style="background: linear-gradient(135deg, #B71C1C, #EF9A9A);">
+          <div class="card-body d-flex justify-content-between align-items-center p-4">
+            <div>
+              <p class="mb-1 fs-6 opacity-75">Órdenes Canceladas</p>
+              <h2 class="fw-bold mb-0">{{ totales?.ordenes_canceladas || 0 }}</h2>
+            </div>
+            <div class="fs-1 opacity-75">❌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stock bajo y gráfico -->
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow h-100">
+          <div class="card-header border-0 text-white fw-bold" style="background: #2E7D32;">
+            ⚠️ Productos con Stock Bajo
+          </div>
+          <div class="card-body p-0">
+            <div *ngIf="productosBajoStock.length === 0" class="text-muted p-3">
+              No hay productos con stock bajo.
+            </div>
+            <table *ngIf="productosBajoStock.length > 0" class="table table-hover mb-0">
+              <thead style="background: #E8F5E9;">
+                <tr>
+                  <th>Producto</th>
+                  <th class="text-center">Stock Actual</th>
+                  <th class="text-center">Stock Mínimo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of productosBajoStock">
+                  <td>{{ p.nombre }}</td>
+                  <td class="text-center">
+                    <span class="badge bg-danger">{{ p.stock_actual }}</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-secondary">{{ p.stock_minimo }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow h-100">
+          <div class="card-header border-0 text-white fw-bold" style="background: #1565C0;">
+            📈 Órdenes por Mes
+          </div>
+          <div class="card-body">
+            <div *ngIf="ordenesPorMes.length === 0" class="text-muted">
+              No hay datos de órdenes.
+            </div>
+            <div *ngFor="let o of ordenesPorMes" class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-semibold">{{ o.mes }}</span>
+                <span class="badge text-white" style="background: #1565C0;">{{ o.total }} órdenes</span>
+              </div>
+              <div class="progress" style="height: 18px; border-radius: 10px;">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  style="background: linear-gradient(90deg, #1565C0, #42A5F5); border-radius: 10px;"
+                  [style.width.%]="maxOrdenes ? (o.total / maxOrdenes) * 100 : 0">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

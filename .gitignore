@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Variables de entorno (credenciales)
+backend/.env
+
+# Build del frontend
+frontend/dist/
+frontend/.angular/cache/
+
+# Archivos de prueba
+backend/test-db.js
+
+# Sistema
+.DS_Store
+Thumbs.db

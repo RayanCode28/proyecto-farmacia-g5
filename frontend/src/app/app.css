@@ -1,0 +1,11 @@
+/* App-level styles */
+
+/* Ensure main takes full height so background covers the viewport */
+main {
+  min-height: calc(100vh - 56px);
+}
+
+/* Smooth scroll for navigation */
+html {
+  scroll-behavior: smooth;
+}

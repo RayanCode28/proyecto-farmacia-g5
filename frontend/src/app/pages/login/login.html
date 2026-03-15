@@ -1,0 +1,74 @@
+<div class="min-vh-100 d-flex" style="background: #f0f4f8;">
+
+  <!-- Panel izquierdo -->
+  <div class="d-none d-lg-flex flex-column justify-content-center align-items-center text-white p-5"
+       style="width: 45%; background: linear-gradient(160deg, #1B5E20, #2E7D32, #1565C0);">
+    <div class="text-center">
+      <div style="font-size: 5rem;">💊</div>
+      <h1 class="fw-bold mt-3">Farmacia</h1>
+      <p class="fs-5 opacity-75 mt-2">Sistema de Gestión de<br>Inventarios y Compras</p>
+      <hr class="my-4 opacity-25">
+    </div>
+  </div>
+
+  <!-- Panel derecho -->
+  <div class="d-flex flex-column justify-content-center align-items-center p-4"
+       style="flex: 1;">
+    <div style="width: 100%; max-width: 380px;">
+
+      <div class="d-lg-none text-center mb-4">
+        <div style="font-size: 3rem;">💊</div>
+        <h3 class="fw-bold" style="color: #1B5E20;">Farmacia</h3>
+      </div>
+
+      <h4 class="fw-bold mb-1" style="color: #1B5E20;">Bienvenido</h4>
+      <p class="text-muted mb-4">Ingresa tus credenciales para continuar</p>
+
+      <form (ngSubmit)="login()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-muted small">CORREO ELECTRÓNICO</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">✉️</span>
+            <input
+              type="email"
+              class="form-control border-start-0 ps-0"
+              [(ngModel)]="email"
+              name="email"
+              required
+              style="border-radius: 0 10px 10px 0;"
+            />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-muted small">CONTRASEÑA</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">🔒</span>
+            <input
+              type="password"
+              class="form-control border-start-0 ps-0"
+              [(ngModel)]="password"
+              name="password"
+              required
+              style="border-radius: 0 10px 10px 0;"
+            />
+          </div>
+        </div>
+
+        <button
+          class="btn w-100 text-white fw-bold py-3 mb-3"
+          type="submit"
+          style="background: linear-gradient(135deg, #2E7D32, #1565C0); border: none; border-radius: 12px; letter-spacing: 1px;">
+          INICIAR SESIÓN
+        </button>
+
+        <div class="text-center">
+          <span class="text-muted small">¿No tienes cuenta? </span>
+          <a routerLink="/registro" class="fw-semibold" style="color: #2E7D32;">Regístrate aquí</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
