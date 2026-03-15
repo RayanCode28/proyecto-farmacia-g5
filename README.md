@@ -39,7 +39,7 @@ cd Farmacia
 Ejecuta el script SQL incluido en el proyecto para crear la base de datos y todas sus tablas:
 
 ```bash
-psql -U postgres -f "requisitos proyecto/script_base_de_datos.sql"
+psql -U postgres -f script_base_de_datos.sql
 ```
 
 ### 3. Configurar variables de entorno del backend
